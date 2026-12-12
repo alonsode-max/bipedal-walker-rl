@@ -1,0 +1,50 @@
+{
+  "entorno": "BipedalWalker-v3",
+  "episodios_auditados": 100,
+  "rango_semillas_test": "1000..1099",
+  "espacio_observacion": {
+    "shape": [
+      24
+    ],
+    "dtype": "float32",
+    "low_sample": [
+      -3.1415927410125732,
+      -5.0,
+      -5.0,
+      -5.0
+    ],
+    "high_sample": [
+      3.1415927410125732,
+      5.0,
+      5.0,
+      5.0
+    ]
+  },
+  "espacio_accion": {
+    "shape": [
+      4
+    ],
+    "dtype": "float32",
+    "low": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "high": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "retorno_medio": -101.15,
+  "retorno_std": 12.95,
+  "retorno_min": -126.74,
+  "retorno_max": -67.99,
+  "longitud_media_pasos": 456.7,
+  "tasa_caidas_pct": 75.0,
+  "valores_nan_inf": 0,
+  "rango_obs_inicial_min": -0.016,
+  "rango_obs_inicial_max": 1.0
+}
