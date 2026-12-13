@@ -1,0 +1,31 @@
+env_id: "BipedalWalker-v3"
+n_envs: 8
+train_seed: 42
+val_seeds_start: 2000
+val_episodes: 20
+test_seeds_start: 1000
+test_episodes: 100
+
+ppo:
+  total_timesteps: 500000
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.001
+  net_arch: [256, 256]
+  activation: "tanh"
+
+sac:
+  total_timesteps: 300000
+  learning_rate: 0.0003
+  buffer_size: 300000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  ent_coef: "auto"
+  net_arch: [256, 256]
+  activation: "relu"

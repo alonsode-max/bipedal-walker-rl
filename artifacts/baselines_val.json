@@ -1,0 +1,20 @@
+{
+  "aleatoria": {
+    "modelo": "baseline_aleatoria",
+    "episodios": 20,
+    "semillas": "2000..2019",
+    "retorno_medio": -98.7,
+    "retorno_std": 13.84,
+    "supervivencia_pct": 35.0,
+    "longitud_media": 611.4
+  },
+  "heuristica": {
+    "modelo": "baseline_heuristica",
+    "episodios": 20,
+    "semillas": "2000..2019",
+    "retorno_medio": -108.49,
+    "retorno_std": 13.5,
+    "supervivencia_pct": 5.0,
+    "longitud_media": 119.9
+  }
+}

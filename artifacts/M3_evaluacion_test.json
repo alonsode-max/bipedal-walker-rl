@@ -1,0 +1,91 @@
+{
+  "evaluacion_test": [
+    {
+      "modelo": "Baseline Aleatoria",
+      "n_episodios_test": 50,
+      "semillas": "1000..1049",
+      "retorno_medio": -103.44,
+      "retorno_std": 18.2,
+      "retorno_min": -155.37,
+      "retorno_max": -72.59,
+      "supervivencia_pct": 28.0,
+      "longitud_media": 528.5
+    },
+    {
+      "modelo": "Baseline Heurística",
+      "n_episodios_test": 50,
+      "semillas": "1000..1049",
+      "retorno_medio": -111.58,
+      "retorno_std": 0.05,
+      "retorno_min": -111.66,
+      "retorno_max": -111.51,
+      "supervivencia_pct": 0.0,
+      "longitud_media": 42.0
+    },
+    {
+      "modelo": "SAC (seed 42)",
+      "n_episodios_test": 50,
+      "semillas": "1000..1049",
+      "retorno_medio": -37.25,
+      "retorno_std": 19.05,
+      "retorno_min": -58.58,
+      "retorno_max": -12.11,
+      "supervivencia_pct": 100.0,
+      "longitud_media": 1600.0
+    },
+    {
+      "modelo": "PPO Best (seed 123)",
+      "n_episodios_test": 50,
+      "semillas": "1000..1049",
+      "retorno_medio": 275.87,
+      "retorno_std": 51.39,
+      "retorno_min": 78.13,
+      "retorno_max": 294.77,
+      "supervivencia_pct": 92.0,
+      "longitud_media": 1432.9
+    }
+  ],
+  "tres_fallos_reales": [
+    {
+      "fallo_num": 1,
+      "seed": 1001,
+      "retorno": 78.13,
+      "pasos_hasta_fallo": 963,
+      "cayo": true,
+      "hull_angle_final_rad": -2.343,
+      "vel_x_final": 0.166,
+      "lidar_frontal_min": 0.181,
+      "gif": "artifacts/fallos/fallo_1_seed1001.gif"
+    },
+    {
+      "fallo_num": 2,
+      "seed": 1046,
+      "retorno": 79.19,
+      "pasos_hasta_fallo": 965,
+      "cayo": true,
+      "hull_angle_final_rad": -0.555,
+      "vel_x_final": 0.398,
+      "lidar_frontal_min": 0.16,
+      "gif": "artifacts/fallos/fallo_2_seed1046.gif"
+    },
+    {
+      "fallo_num": 3,
+      "seed": 1018,
+      "retorno": 124.68,
+      "pasos_hasta_fallo": 1188,
+      "cayo": true,
+      "hull_angle_final_rad": -1.455,
+      "vel_x_final": 0.094,
+      "lidar_frontal_min": 0.226,
+      "gif": "artifacts/fallos/fallo_3_seed1018.gif"
+    }
+  ],
+  "xai_perturbacion_sensores": {
+    "Sin ruido (Base)": 276.36,
+    "Torso (ángulo/vel angular)": 239.23,
+    "Velocidad lineal (vx, vy)": 264.72,
+    "Articulaciones (caderas/rodillas)": 262.69,
+    "Contactos pies con suelo": 288.6,
+    "Sensores LiDAR terreno (10 haz)": 268.59
+  }
+}
