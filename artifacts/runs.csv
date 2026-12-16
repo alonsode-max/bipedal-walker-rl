@@ -3,3 +3,5 @@ timestamp,run_id,algoritmo,seed,timesteps,val_reward_max,val_reward_last,duracio
 2026-12-13T17:01:07,ppo_seed123,PPO,123,500000,276.55,276.55,291.4,full
 2026-12-13T17:06:12,ppo_seed999,PPO,999,500000,222.38,131.31,305.0,full
 2026-12-13T17:12:23,sac_seed42,SAC,42,300000,-33.24,-41.72,367.9,full
+2026-12-16T15:05:56,ppo_seed42,PPO,42,10000,-39.03,-103.43,22.2,quick
+2026-12-16T15:07:22,ppo_seed42,PPO,42,10000,-39.03,-103.43,18.0,quick

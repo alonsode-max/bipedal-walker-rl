@@ -5,15 +5,16 @@ import csv
 import time
 from datetime import datetime
 from pathlib import Path
-import yaml
-import numpy as np
-import torch.nn as nn
-import matplotlib.pyplot as plt
+
 import gymnasium as gym
+import matplotlib.pyplot as plt
+import numpy as np
+import yaml
 from stable_baselines3 import PPO, SAC
-from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv, VecNormalize
 from stable_baselines3.common.callbacks import EvalCallback
 from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
+from torch import nn
 
 
 def crear_entorno_vectorizado(env_id: str, n_envs: int, seed_base: int, training: bool = True):
@@ -144,7 +145,7 @@ def entrenar_agente(algo: str, cfg: dict, seed: int = 42, quick: bool = False):
 
 
 def graficar_comparativa_curvas():
-    fig, ax = plt.subplots(figsize=(10, 5))
+    _fig, ax = plt.subplots(figsize=(10, 5))
     colores = {"ppo": "#1f77b4", "sac": "#ff7f0e"}
     encontrado = False
 

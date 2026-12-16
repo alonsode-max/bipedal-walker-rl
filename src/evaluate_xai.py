@@ -2,10 +2,11 @@
 
 import json
 from pathlib import Path
-import numpy as np
-import matplotlib.pyplot as plt
-import imageio.v2 as imageio
+
 import gymnasium as gym
+import imageio.v2 as imageio
+import matplotlib.pyplot as plt
+import numpy as np
 from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
@@ -56,7 +57,7 @@ def evaluar_modelo_test(nombre: str, modelo=None, vec_norm_path: Path | None = N
                 raise ValueError("Debe especificarse modelo o tipo_baseline")
 
             traza_act.append(accion[0].copy())
-            obs, rew, dones, infos = venv.step(accion)
+            obs, rew, dones, _infos = venv.step(accion)
             r_raw = float(venv.get_original_reward()[0]) if isinstance(venv, VecNormalize) else float(rew[0])
             traza_rew.append(r_raw)
             retorno_ep += r_raw
@@ -137,7 +138,7 @@ def xai_perturbacion_sensores(modelo, vec_norm_path: Path, n_episodios: int = 15
                 if indices:
                     obs_pert[0, indices] += rng.normal(0.0, 0.5, size=len(indices))
                 accion, _ = modelo.predict(obs_pert, deterministic=True)
-                obs, rew, dones, _ = venv.step(accion)
+                obs, _rew, dones, _ = venv.step(accion)
                 r_raw = float(venv.get_original_reward()[0])
                 ret_ep += r_raw
                 done = bool(dones[0])

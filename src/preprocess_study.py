@@ -1,8 +1,9 @@
 from pathlib import Path
+
 import gymnasium as gym
-from gymnasium.wrappers import ClipAction
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+from gymnasium.wrappers import ClipAction
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
 
@@ -39,7 +40,7 @@ def recolectar_datos_preprocesados(n_pasos: int = 2000, seed: int = 42):
 
     for _ in range(n_pasos):
         accion = np.array([vec_env.action_space.sample()])
-        obs, rew, dones, _ = vec_env.step(accion)
+        obs, rew, _dones, _ = vec_env.step(accion)
         obs_list.append(obs[0])
         rew_list.append(rew[0])
 

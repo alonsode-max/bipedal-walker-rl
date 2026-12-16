@@ -1,0 +1,22 @@
+name: CI - BipedalWalker RL Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias de sistema Box2D y FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y swig build-essential ffmpeg
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v4
+      - name: Sincronizar entorno Python 3.11
+        run: uv python install 3.11 && uv sync
+      - name: Linter (Ruff)
+        run: uv run ruff check src/ app/ tests/
+      - name: Smoke Test y No-Regresión (Pytest)
+        run: uv run pytest -v

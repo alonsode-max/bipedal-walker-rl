@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+
 import gymnasium as gym
 import numpy as np
 
@@ -21,7 +22,7 @@ def evaluar_baseline(tipo: str, n_episodios: int = 20, seed_base: int = 2000) ->
     retornos, longitudes, caidas = [], [], 0
 
     for i in range(n_episodios):
-        obs, _ = env.reset(seed=seed_base + i)
+        _obs, _ = env.reset(seed=seed_base + i)
         env.action_space.seed(seed_base + i)
         done = False
         retorno_ep = 0.0
@@ -35,7 +36,7 @@ def evaluar_baseline(tipo: str, n_episodios: int = 20, seed_base: int = 2000) ->
             else:
                 raise ValueError(f"Tipo de baseline desconocido: {tipo}")
 
-            obs, rew, terminated, truncated, _ = env.step(accion)
+            _obs, rew, terminated, truncated, _ = env.step(accion)
             retorno_ep += float(rew)
             pasos += 1
             done = terminated or truncated
