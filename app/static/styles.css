@@ -1,0 +1,155 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0284c7;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar h1 { font-size: 1.35rem; }
+.topbar p { color: var(--muted); font-size: 0.9rem; }
+
+.tabs { display: flex; gap: 0.5rem; }
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.tab-btn:hover { border-color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+.container { max-width: 1400px; margin: 1.5rem auto; padding: 0 1.5rem; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 960px) { .grid-layout { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.controls { display: flex; flex-direction: column; gap: 0.75rem; height: fit-content; }
+.controls h2 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.controls label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.controls select, .controls input[type="number"] {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.primary-btn {
+  margin-top: 0.5rem;
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+.primary-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.status {
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-top: 0.5rem;
+}
+.status.loading { background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent); }
+.status.error { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
+.hidden { display: none !important; }
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi span { display: block; font-size: 0.82rem; color: var(--muted); }
+.kpi strong { font-size: 1.5rem; color: var(--accent); }
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 900px) { .visual-grid { grid-template-columns: 1fr; } }
+
+.video-frame {
+  margin-top: 0.75rem;
+  min-height: 280px;
+  background: var(--bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+.video-frame img { width: 100%; border-radius: 8px; }
+
+.table-wrap { overflow-x: auto; margin-top: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--accent); }
+
+.fallos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (max-width: 900px) { .fallos-grid { grid-template-columns: 1fr; } }
+.fallo-card { background: var(--bg); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border); }
+.fallo-card img { width: 100%; border-radius: 6px; margin-top: 0.5rem; }
+.full-img { width: 100%; border-radius: 8px; margin-top: 0.75rem; }

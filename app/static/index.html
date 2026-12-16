@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BipedalWalker-v3 · Deep RL Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🤖 BipedalWalker-v3 — Deep RL Studio</h1>
+      <p>Evaluación interactiva en tiempo real, trazas físicas y análisis XAI (PPO vs SAC)</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="simulador">🎮 Simulador en Vivo</button>
+      <button class="tab-btn" data-tab="xai">🔍 Diagnóstico XAI y Fallos (M3)</button>
+      <button class="tab-btn" data-tab="curvas">📊 Curvas y Preprocesado (M1/M2)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PESTAÑA 1: SIMULADOR -->
+    <section id="tab-simulador" class="tab-content active">
+      <div class="grid-layout">
+        <aside class="card controls">
+          <h2>⚙️ Parámetros del Episodio</h2>
+
+          <label for="agent-select">Agente / Política</label>
+          <select id="agent-select">
+            <option value="ppo_123">PPO Best (seed 123 · Test 275.87)</option>
+            <option value="ppo_42">PPO (seed 42 · Val 239.08)</option>
+            <option value="sac_42">SAC (seed 42 · Off-Policy)</option>
+            <option value="heuristica">Baseline Heurística (Oscilación)</option>
+            <option value="aleatoria">Baseline Aleatoria</option>
+          </select>
+
+          <label for="env-select">Entorno Box2D</label>
+          <select id="env-select">
+            <option value="BipedalWalker-v3">BipedalWalker-v3 (Estándar)</option>
+            <option value="BipedalWalkerHardcore-v3">BipedalWalkerHardcore-v3 (Obstáculos)</option>
+          </select>
+
+          <label for="seed-input">Semilla del terreno (Test: 1000..1099)</label>
+          <input type="number" id="seed-input" value="1000" min="0" max="99999" />
+
+          <label for="steps-input">Pasos máximos: <span id="steps-val">1200</span></label>
+          <input type="range" id="steps-input" value="1200" min="200" max="1600" step="100" />
+
+          <button id="run-btn" class="primary-btn">🚀 Ejecutar Episodio en Vivo</button>
+
+          <div id="status-box" class="status hidden"></div>
+        </aside>
+
+        <div class="results-area">
+          <div class="kpi-row">
+            <div class="kpi card">
+              <span>Retorno Total</span>
+              <strong id="kpi-reward">—</strong>
+            </div>
+            <div class="kpi card">
+              <span>Duración</span>
+              <strong id="kpi-steps">—</strong>
+            </div>
+            <div class="kpi card">
+              <span>Estado Final</span>
+              <strong id="kpi-state">—</strong>
+            </div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="card">
+              <h3>Replay Renderizado</h3>
+              <div class="video-frame">
+                <p id="video-placeholder">Pulsa <b>Ejecutar Episodio en Vivo</b> para simular y renderizar el agente.</p>
+                <img id="replay-gif" class="hidden" alt="Replay del agente" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Trazas de Recompensa y Control</h3>
+              <canvas id="reward-chart"></canvas>
+              <canvas id="sensors-chart" style="margin-top: 1rem;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: XAI Y FALLOS -->
+    <section id="tab-xai" class="tab-content">
+      <div class="card">
+        <h2>Evaluación Oficial en Test Intocable (Seeds 1000..1049 · N=50)</h2>
+        <div class="table-wrap">
+          <table id="test-table">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Retorno Medio</th>
+                <th>Desv. Estándar</th>
+                <th>Mín / Máx</th>
+                <th>Supervivencia</th>
+                <th>Longitud Media</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2>Galería de los 3 Fallos Reales Analizados (Marcha Arrodillada)</h2>
+        <div id="fallos-grid" class="fallos-grid"></div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2>Trazas de Política y Perturbación de Sensores (XAI)</h2>
+        <img src="/docs/M3_trazas_y_fallos.png" alt="Gráfica XAI M3" class="full-img" />
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: CURVAS M1/M2 -->
+    <section id="tab-curvas" class="tab-content">
+      <div class="visual-grid">
+        <div class="card">
+          <h3>Módulo 2: Curvas de Aprendizaje (PPO 3 seeds vs SAC)</h3>
+          <img src="/docs/M2_curvas_entrenamiento.png" alt="Curvas entrenamiento" class="full-img" />
+        </div>
+        <div class="card">
+          <h3>Módulo 1: Impacto de VecNormalize (Antes vs Después)</h3>
+          <img src="/docs/M1_preprocesado.png" alt="Preprocesado M1" class="full-img" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

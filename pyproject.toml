@@ -6,8 +6,9 @@ readme = "README.md"
 authors = [
     { email = "alonso.de@alumni.immune.institute" }
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 dependencies = [
+    "fastapi>=0.168.1",
     "gymnasium[box2d]>=1.4.0",
     "imageio>=2.38.2",
     "matplotlib>=3.11.2",
